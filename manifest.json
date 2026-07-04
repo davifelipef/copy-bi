@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Copy BI",
+  "version": "1.0",
+  "permissions": ["clipboardWrite", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.powerbi.com/*",
+        "https://escolatotal.educacao.sp.gov.br/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Copy BI"
+  }
+}

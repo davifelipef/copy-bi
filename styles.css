@@ -1,0 +1,20 @@
+#copy-bi-btn {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 999999;
+    padding: 12px 20px;
+    background: #f2c811;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+#copy-bi-btn.processing { background: #ccc; }
+#copy-bi-btn.success { background: #28a745; color: #fff; }
+#copy-bi-btn.error { background: #dc3545; color: #fff; }
