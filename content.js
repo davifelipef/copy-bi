@@ -10,7 +10,30 @@ const CONFIG = {
     }
 };
 
+let isEnabled = true;
+
+// Lê o estado inicial correto usando a chave "enabled" do seu popup
+chrome.storage.local.get(['enabled'], (result) => {
+    isEnabled = result.enabled === true;
+    tryInject();
+});
+
+// Ouve as alterações da chave "enabled" em tempo real
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.enabled) {
+        isEnabled = changes.enabled.newValue;
+        const btn = document.getElementById('copy-bi-btn');
+        if (!isEnabled && btn) {
+            btn.remove();
+        } else if (isEnabled) {
+            tryInject();
+        }
+    }
+});
+
 function tryInject() {
+    if (!isEnabled) return;
+
     if (document.querySelector('[role="grid"]')) {
         if (document.getElementById('copy-bi-btn')) return;
 
